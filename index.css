@@ -1,0 +1,138 @@
+:root{
+    --bar-h: 90px;           /* базовая высота */
+    --bar-h-hover: 100px;    /* высота при наведении (+10px) */
+    --bar-bg: #050C29;       /* цвет фона меню */
+    --gap: 20px;             /* расстояние между кнопками */
+    --icon-box: 56px;        /* размер «плитки» под иконку */
+    --icon-radius: 16px;     /* скругление плитки */
+    --label-size: 13px;      /* размер подписи */
+    --active: #0EA5E9;       /* голубой акцент для активной */
+    --icon-bg: rgba(255,255,255,0.08);
+    --icon-fg: rgba(255,255,255,0.85);
+  }
+  
+  *{box-sizing:border-box}
+  
+  body{
+    margin:0;
+    background:#0b0f20; /* можно заменить */
+    color:#fff;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;
+  }
+  
+  /* фиксированная верхняя панель */
+  .topbar{
+    position:fixed;
+    top:0; left:0; right:0;
+    height:var(--bar-h);
+    background:var(--bar-bg);
+    backdrop-filter:saturate(120%) blur(4px);
+    z-index:1000;
+    transition:height .22s ease;
+    border-bottom:1px solid rgba(255,255,255,0.06);
+  }
+  .topbar:hover{ height:var(--bar-h-hover); }
+  
+  .topbar__inner{
+    max-width:1400px; /* можно увеличить/уменьшить */
+    margin:0 auto;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 clamp(16px, 4vw, 32px);
+  }
+  
+  /* ЛОГО */
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    text-decoration:none;
+    color:#fff;
+  }
+  .brand__logo{
+    height:56px; /* подгоните под свой логотип */
+    width:auto;
+    display:block;
+  }
+  .brand__title{
+    font-size:28px;
+    font-weight:600;
+    letter-spacing:.2px;
+    color:#e9eefc;
+  }
+  
+  /* НАВИГАЦИЯ СПРАВА */
+  .nav{
+    display:flex;
+    align-items:center;
+    gap:var(--gap); /* 20px между кнопками */
+  }
+  .nav__item{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-decoration:none;
+    color:#cfd7ff;
+    min-width:var(--icon-box);
+  }
+  .nav__icon{
+    width:var(--icon-box);
+    height:var(--icon-box);
+    border-radius:var(--icon-radius);
+    background:var(--icon-bg);
+    display:grid;
+    place-items:center;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+    box-shadow:0 0 0 1px rgba(255,255,255,0.06) inset;
+  }
+  .nav__icon img{
+    width:28px; height:28px; display:block;
+    filter:brightness(1) opacity(.9);
+  }
+  
+  /* подпись под иконкой — появляется при наведении на всё меню */
+  .nav__label{
+    position:relative;
+    margin-top:6px;
+    font-size:var(--label-size);
+    line-height:1;
+    opacity:0;
+    transform:translateY(-4px);
+    transition:opacity .18s ease, transform .18s ease;
+    pointer-events:none;
+    white-space:nowrap;
+  }
+  .topbar:hover .nav__label{
+    opacity:.9;
+    transform:translateY(0);
+  }
+  
+  /* эффекты наведения на конкретную кнопку */
+  .nav__item:hover .nav__icon{
+    transform:translateY(-1px) scale(1.02);
+    box-shadow:0 6px 16px rgba(0,0,0,0.25), 0 0 0 1px rgba(14,165,233,.25);
+  }
+  
+  /* активная кнопка (подсветка как на скрине) */
+  .nav__item.is-active .nav__icon{
+    box-shadow:0 0 0 2px var(--active) inset, 0 0 0 1px rgba(14,165,233,.45);
+    background:rgba(14,165,233,.12);
+  }
+  
+  /* отступ основной части, чтобы не перекрывалась фикс-меню */
+  .page-content{
+    padding-top:var(--bar-h);
+  }
+  @media (hover:hover){
+    .topbar:hover + .page-content{ padding-top:var(--bar-h-hover); }
+  }
+  
+  /* простая адаптивность: на узких экранах уберём титул */
+  @media (max-width:780px){
+    .brand__title{ display:none; }
+    .brand__logo{ height:48px; }
+  }
+  

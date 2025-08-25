@@ -1,0 +1,72 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="index.css">
+    </head>
+    <body>
+        
+        <header class="topbar" role="navigation">
+            <div class="topbar__inner">
+              <!-- ЛОГО СЛЕВА -->
+              <a href="/" class="brand" aria-label="На главную">
+                <!-- Замените src на путь к вашему логотипу -->
+                <img src="materials/logo.svg" alt="PlayLease" class="brand__logo">
+                <!-- Необязательно: текст рядом с логотипом -->
+                <span class="brand__title">Главная</span>
+              </a>
+          
+              <!-- КНОПКИ СПРАВА -->
+              <nav class="nav">
+                <!-- Пример активной кнопки: добавьте class="is-active" нужной ссылке -->
+                <a href="/" class="nav__item is-active" aria-label="Главная">
+                  <span class="nav__icon">
+                    <!-- Замените src на путь к иконке -->
+                    <img src="materials/main.svg" alt="">
+                  </span>
+                  <span class="nav__label">Главная</span>
+                </a>
+          
+                <a href="/news" class="nav__item" aria-label="Новости">
+                  <span class="nav__icon">
+                    <img src="materials/new.svg" alt="">
+                  </span>
+                  <span class="nav__label">Новости</span>
+                </a>
+          
+                <a href="/pricing" class="nav__item" aria-label="Стоимости">
+                  <span class="nav__icon">
+                    <img src="materials/pay.svg" alt="">
+                  </span>
+                  <span class="nav__label">Стоимость</span>
+                </a>
+          
+                <a href="/stats" class="nav__item" aria-label="Статистика">
+                  <span class="nav__icon">
+                    <img src="materials/statistics.svg" alt="">
+                  </span>
+                  <span class="nav__label">Статистика</span>
+                </a>
+          
+                <a href="/wiki" class="nav__item" aria-label="Wiki">
+                  <span class="nav__icon">
+                    <img src="materials/wiki.svg" alt="">
+                  </span>
+                  <span class="nav__label">Wiki</span>
+                </a>
+          
+                <a href="/account" class="nav__item" aria-label="Аркадий (ЛК)">
+                  <span class="nav__icon">
+                    <!-- Можно поставить аватар пользователя -->
+                    <img src="materials/ava.svg" alt="">
+                  </span>
+                  <span class="nav__label">Аркадий</span>
+                </a>
+              </nav>
+            </div>
+          </header>
+          
+          <!-- ЧТОБЫ КОНТЕНТ НЕ ПРЯТАЛСЯ ПОД ФИКС-МЕНЮ -->
+          <main class="page-content">
+            <!-- ваш контент -->
+          </main>
+    </body>
+</html>

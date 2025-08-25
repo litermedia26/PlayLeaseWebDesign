@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_Слой_1" data-name="Слой 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #aaa;
+        fill-rule: evenodd;
+        opacity: .2;
+      }
+
+      .cls-2 {
+        fill: none;
+        stroke: #aaa;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2px;
+      }
+    </style>
+  </defs>
+  <path class="cls-1" d="M0,25C0,13.21,0,7.32,3.66,3.66,7.32,0,13.21,0,25,0s17.68,0,21.34,3.66c3.66,3.66,3.66,9.55,3.66,21.34s0,17.68-3.66,21.34c-3.66,3.66-9.55,3.66-21.34,3.66s-17.68,0-21.34-3.66C0,42.68,0,36.78,0,25Z"/>
+  <path class="cls-2" d="M25,25h10c0,5.49-4.51,10-10,10s-10-4.51-10-10,4.51-10,10-10v10Z"/>
+</svg>
